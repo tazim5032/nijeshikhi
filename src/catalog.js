@@ -23,10 +23,27 @@ export const CLASSES = [
 
 export const SUBJECTS = {
   'class-9': [
-    { id: 'bangla-1', name: 'বাংলা ১ম পত্র', group: 'all', color: '#c2410c', glyph: 'অ', chapters: [] },
-    { id: 'bangla-2', name: 'বাংলা ২য় পত্র', group: 'all', color: '#b45309', glyph: 'ব্যা', chapters: [] },
-    { id: 'english-1', name: 'English 1st Paper', group: 'all', color: '#1d4ed8', glyph: 'En', chapters: [] },
-    { id: 'english-2', name: 'English 2nd Paper', group: 'all', color: '#4338ca', glyph: 'Gr', chapters: [] },
+    {
+      id: 'bangla-1', name: 'বাংলা ১ম পত্র', group: 'all', color: '#c2410c', glyph: 'অ',
+      chapters: ch('পরীক্ষার কৌশল', 'গদ্য', 'কবিতা', 'সহপাঠ: উপন্যাস (কাকতাড়ুয়া)', 'সহপাঠ: নাটক (বহিপীর)'),
+    },
+    {
+      id: 'bangla-2', name: 'বাংলা ২য় পত্র', group: 'all', color: '#b45309', glyph: 'ব্যা',
+      chapters: ch('ভাষা ও ব্যাকরণ', 'ধ্বনি ও বর্ণ', 'সন্ধি', 'প্রমিত বানান', 'শব্দ ও পদ', 'সমাস', 'কারক ও বিভক্তি',
+        'প্রত্যয় ও উপসর্গ', 'বাক্য ও বাক্যান্তর', 'বাচ্য ও উক্তি', 'যতিচিহ্ন ও শব্দভান্ডার',
+        'নির্মিতি: ভাবসম্প্রসারণ ও সারাংশ', 'নির্মিতি: পত্র, অনুচ্ছেদ ও প্রবন্ধ'),
+    },
+    {
+      id: 'english-1', name: 'English 1st Paper', group: 'all', color: '#1d4ed8', glyph: 'En',
+      chapters: ch('Exam Overview & Reading Skills', 'Seen Comprehension', 'Unseen Comprehension',
+        'Vocabulary & Cloze Test', 'Guided Writing', 'Free Writing'),
+    },
+    {
+      id: 'english-2', name: 'English 2nd Paper', group: 'all', color: '#4338ca', glyph: 'Gr',
+      chapters: ch('Articles', 'Prepositions', 'Tense & Right Form of Verbs', 'Subject-Verb Agreement', 'Voice',
+        'Narration', 'Transformation of Sentences', 'Completing Sentences & Connectors', 'Tag Questions',
+        'Suffix & Prefix', 'Punctuation & Capitalization', 'Formal Writing: Letters, Applications & CV'),
+    },
     {
       id: 'math', name: 'গণিত', group: 'all', color: '#0f766e', glyph: '∑',
       chapters: ch('বাস্তব সংখ্যা', 'সেট ও ফাংশন', 'বীজগাণিতিক রাশি', 'সূচক ও লগারিদম', 'এক চলকবিশিষ্ট সমীকরণ',
