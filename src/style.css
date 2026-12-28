@@ -507,3 +507,6 @@ body { background: var(--paper); background-image: none; color: var(--ink); font
 @media (max-width: 700px) { .campus img { opacity: .2; } }
 .prose thead:not(:has(th:not(:empty))) { display: none; }
 .box-h { font-size: 15.5px; letter-spacing: .2px; text-transform: none; line-height: 1.6; }
+.prose img[src*="/c/"] { width: auto; max-width: 100%; box-shadow: none; }
+.mcq-q img[src*="/c/"], .box img[src*="/c/"] { width: auto; height: auto; max-width: 100%; display: block; margin: 6px 0 10px; }
+.box img[src*="/c/"] { display: inline-block; margin: 6px 10px 10px 0; vertical-align: top; }
