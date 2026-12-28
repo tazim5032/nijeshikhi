@@ -1,7 +1,7 @@
 import 'katex/dist/katex.min.css';
 import './style.css';
 import { CLASSES, SUBJECTS, GROUPS, bn } from './catalog.js';
-import { TOPICS, topicsOf, renderTopic } from './content.js';
+import { TOPICS, UNIQUE_TOPICS, topicsOf, renderTopic } from './content.js';
 import { progress } from './progress.js';
 import { owl, greeting, confetti, toast, cheers, consoles, pick } from './fun.js';
 
@@ -39,7 +39,7 @@ function wireSearch() {
   q.addEventListener('input', () => {
     const s = q.value.trim();
     if (!s) { box.hidden = true; return; }
-    const hits = TOPICS.filter(t => (t.title + ' ' + t.body).toLowerCase().includes(s.toLowerCase())).slice(0, 8);
+    const hits = UNIQUE_TOPICS.filter(t => (t.title + ' ' + t.body).toLowerCase().includes(s.toLowerCase())).slice(0, 8);
     box.hidden = false;
     box.innerHTML = hits.length ? hits.map(t => {
       const sub = subjectOf(t.cls, t.subject);
@@ -53,7 +53,7 @@ function wireSearch() {
 /* ---------------- pages ---------------- */
 function home() {
   const last = TOPICS.find(t => t.id === progress.last);
-  const doneAll = progress.doneCount(TOPICS.map(t => t.id));
+  const doneAll = progress.doneCount(UNIQUE_TOPICS.map(t => t.id));
   const streak = progress.streakDays();
   shell(`
   <section class="hero">
@@ -68,7 +68,7 @@ function home() {
       <div class="hero-owl">${owl('happy', 110)}</div>
       ${last ? `<p class="mini">যেখানে থেমেছিলে</p><a class="cont" href="${topicHref(last)}"><b>${esc(last.title)}</b><small>${esc(subjectOf(last.cls, last.subject)?.name || '')} · অধ্যায় ${bn(last.chapter)}</small><span>আবার শুরু করো →</span></a>`
               : `<p class="mini">শুরু করো</p><a class="cont" href="${href('class-9')}"><b>নবম শ্রেণি</b><small>বিষয় বেছে নাও, প্রথম টপিক থেকে শুরু করো</small><span>চলো শুরু করি →</span></a>`}
-      <div class="stats"><div><b>${bn(doneAll)}</b><small>টপিক শেষ</small></div><div><b>${bn(streak)}</b><small>দিন টানা পড়া</small></div><div><b>${bn(TOPICS.length)}</b><small>মোট টপিক</small></div></div>
+      <div class="stats"><div><b>${bn(doneAll)}</b><small>টপিক শেষ</small></div><div><b>${bn(streak)}</b><small>দিন টানা পড়া</small></div><div><b>${bn(UNIQUE_TOPICS.length)}</b><small>মোট টপিক</small></div></div>
     </div>
   </section>
   <h2 class="sec">তোমার শ্রেণি বেছে নাও</h2>
@@ -90,7 +90,7 @@ function classPage(cls) {
   const g = progress.group;
   const subs = (SUBJECTS[cls] || []).filter(s => inGroup(s, g));
   shell(`
-  <div class="page-h"><h1>${c.name}</h1><p>কোন বিষয় পড়বে আজ?</p></div>
+  <div class="page-h"><h1>${c.name}</h1><p>${c.same ? `নবম ও দশম শ্রেণির বই একই, তাই এখানে একই পাঠ। কোন বিষয় পড়বে আজ?` : `কোন বিষয় পড়বে আজ?`}</p></div>
   ${(SUBJECTS[cls] || []).some(s => s.group !== 'all') ? `<div class="chips">${Object.entries(GROUPS).map(([k, v]) => `<button class="chip ${k === g ? 'on' : ''}" data-g="${k}">${k === 'all' ? 'সব বিষয়' : v}</button>`).join('')}</div>` : ''}
   <div class="subjects">
     ${subs.map(s => {

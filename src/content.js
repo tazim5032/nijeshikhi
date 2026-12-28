@@ -19,7 +19,7 @@ function frontmatter(src) {
   return { meta, body: src.slice(m[0].length) };
 }
 
-export const TOPICS = Object.entries(files).map(([path, raw]) => {
+export const UNIQUE_TOPICS = Object.entries(files).map(([path, raw]) => {
   const p = path.match(PATH);
   if (!p) { console.warn('Topic file in the wrong place, skipped:', path); return null; }
   const [, cls, subject, chapter, order, slug] = p;
@@ -32,6 +32,9 @@ export const TOPICS = Object.entries(files).map(([path, raw]) => {
     body,
   };
 }).filter(Boolean).sort((a, b) => a.chapter - b.chapter || a.order - b.order);
+
+// Class 10 shares class 9's books: same topic files, same progress id, class-10 links.
+export const TOPICS = [...UNIQUE_TOPICS, ...UNIQUE_TOPICS.filter(t => t.cls === 'class-9').map(t => ({ ...t, cls: 'class-10' }))];
 
 export const topicsOf = (cls, subject, chapter) =>
   TOPICS.filter(t => t.cls === cls && t.subject === subject && (chapter == null || t.chapter === chapter));

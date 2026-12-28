@@ -16,7 +16,7 @@ export const CLASSES = [
   { id: 'class-7', name: 'সপ্তম শ্রেণি', short: '৭', active: true },
   { id: 'class-8', name: 'অষ্টম শ্রেণি', short: '৮', active: true },
   { id: 'class-9', name: 'নবম শ্রেণি', short: '৯', active: true },
-  { id: 'class-10', name: 'দশম শ্রেণি', short: '১০' },
+  { id: 'class-10', name: 'দশম শ্রেণি', short: '১০', active: true, same: 'class-9' },
   { id: 'class-11', name: 'একাদশ শ্রেণি', short: '১১' },
   { id: 'class-12', name: 'দ্বাদশ শ্রেণি', short: '১২' },
 ];
@@ -112,3 +112,6 @@ export const SUBJECTS = {
 };
 
 export const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+// Class 9 and 10 use the same SSC books: class 10 shows class 9's subjects and topics.
+SUBJECTS['class-10'] = SUBJECTS['class-9'];
