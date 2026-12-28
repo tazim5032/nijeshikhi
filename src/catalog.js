@@ -12,9 +12,9 @@ export const GROUPS = {
 const ch = (...titles) => titles.map((title, i) => ({ no: i + 1, title }));
 
 export const CLASSES = [
-  { id: 'class-6', name: 'ষষ্ঠ শ্রেণি', short: '৬' },
-  { id: 'class-7', name: 'সপ্তম শ্রেণি', short: '৭' },
-  { id: 'class-8', name: 'অষ্টম শ্রেণি', short: '৮' },
+  { id: 'class-6', name: 'ষষ্ঠ শ্রেণি', short: '৬', active: true },
+  { id: 'class-7', name: 'সপ্তম শ্রেণি', short: '৭', active: true },
+  { id: 'class-8', name: 'অষ্টম শ্রেণি', short: '৮', active: true },
   { id: 'class-9', name: 'নবম শ্রেণি', short: '৯', active: true },
   { id: 'class-10', name: 'দশম শ্রেণি', short: '১০' },
   { id: 'class-11', name: 'একাদশ শ্রেণি', short: '১১' },
@@ -22,6 +22,28 @@ export const CLASSES = [
 ];
 
 export const SUBJECTS = {
+  'class-6': [
+    {
+      id: 'math', name: 'গণিত', group: 'all', color: '#0f766e', glyph: '∑',
+      chapters: ch('স্বাভাবিক সংখ্যা ও ভগ্নাংশ', 'অনুপাত ও শতকরা', 'পূর্ণসংখ্যা', 'বীজগণিতীয় রাশি', 'সরল সমীকরণ',
+        'জ্যামিতির মৌলিক ধারণা', 'ব্যবহারিক জ্যামিতি', 'তথ্য ও উপাত্ত'),
+    },
+  ],
+  'class-7': [
+    {
+      id: 'math', name: 'গণিত', group: 'all', color: '#0f766e', glyph: '∑',
+      chapters: ch('মূলদ ও অমূলদ সংখ্যা', 'সমানুপাত ও লাভ-ক্ষতি', 'পরিমাপ', 'বীজগণিতীয় রাশির গুণ ও ভাগ',
+        'বীজগণিতীয় সূত্রাবলি ও প্রয়োগ', 'বীজগণিতীয় ভগ্নাংশ', 'সরল সমীকরণ', 'সমান্তরাল সরলরেখা', 'ত্রিভুজ',
+        'সর্বসমতা ও সদৃশতা', 'তথ্য ও উপাত্ত'),
+    },
+  ],
+  'class-8': [
+    {
+      id: 'math', name: 'গণিত', group: 'all', color: '#0f766e', glyph: '∑',
+      chapters: ch('প্যাটার্ন', 'মুনাফা', 'পরিমাপ', 'বীজগণিতীয় সূত্রাবলি ও প্রয়োগ', 'বীজগণিতীয় ভগ্নাংশ',
+        'সরল সহসমীকরণ', 'সেট', 'চতুর্ভুজ', 'পিথাগোরাসের উপপাদ্য', 'বৃত্ত', 'তথ্য ও উপাত্ত'),
+    },
+  ],
   'class-9': [
     {
       id: 'bangla-1', name: 'বাংলা ১ম পত্র', group: 'all', color: '#c2410c', glyph: 'অ',
@@ -77,7 +99,7 @@ export const SUBJECTS = {
         'ত্রিকোণমিতি', 'সূচকীয় ও লগারিদমীয় ফাংশন', 'দ্বিপদী বিস্তৃতি', 'স্থানাঙ্ক জ্যামিতি', 'সমতলীয় ভেক্টর',
         'ঘন জ্যামিতি', 'সম্ভাবনা'),
     },
-    { id: 'general-science', name: 'সাধারণ বিজ্ঞান', group: 'humanities', also: ['business'], color: '#65a30d', glyph: '⚛', chapters: [] },
+    { id: 'general-science', name: 'সাধারণ বিজ্ঞান', group: 'humanities', also: ['business'], color: '#65a30d', glyph: '⚛', chapters: ch('উন্নততর জীবনধারা', 'জীবনের জন্য পানি', 'হৃদযন্ত্রের যত কথা', 'নবজীবনের সূচনা', 'দেখতে হলে আলো চাই', 'পলিমার', 'অম্ল, ক্ষারক ও লবণের ব্যবহার', 'আমাদের সম্পদ', 'দুর্যোগের সাথে বসবাস', 'এসো বলকে জানি', 'জীবপ্রযুক্তি', 'প্রাত্যহিক জীবনে তড়িৎ', 'সবাই কাছাকাছি', 'জীবন বাঁচাতে বিজ্ঞান') },
     { id: 'bgs', name: 'বাংলাদেশ ও বিশ্বপরিচয়', group: 'science', color: '#9333ea', glyph: '◍', chapters: [] },
     { id: 'history', name: 'বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা', group: 'humanities', color: '#a16207', glyph: '⌛', chapters: [] },
     { id: 'geography', name: 'ভূগোল ও পরিবেশ', group: 'humanities', color: '#0891b2', glyph: '🜨', chapters: [] },

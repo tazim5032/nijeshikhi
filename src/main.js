@@ -91,7 +91,7 @@ function classPage(cls) {
   const subs = (SUBJECTS[cls] || []).filter(s => inGroup(s, g));
   shell(`
   <div class="page-h"><h1>${c.name}</h1><p>কোন বিষয় পড়বে আজ?</p></div>
-  <div class="chips">${Object.entries(GROUPS).map(([k, v]) => `<button class="chip ${k === g ? 'on' : ''}" data-g="${k}">${k === 'all' ? 'সব বিষয়' : v}</button>`).join('')}</div>
+  ${(SUBJECTS[cls] || []).some(s => s.group !== 'all') ? `<div class="chips">${Object.entries(GROUPS).map(([k, v]) => `<button class="chip ${k === g ? 'on' : ''}" data-g="${k}">${k === 'all' ? 'সব বিষয়' : v}</button>`).join('')}</div>` : ''}
   <div class="subjects">
     ${subs.map(s => {
       const ts = topicsOf(cls, s.id); const p = pct(progress.doneCount(ts.map(t => t.id)), ts.length);
