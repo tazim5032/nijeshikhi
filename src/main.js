@@ -4,6 +4,7 @@ import { CLASSES, SUBJECTS, GROUPS, bn } from './catalog.js';
 import { TOPICS, UNIQUE_TOPICS, topicsOf, renderTopic } from './content.js';
 import { progress } from './progress.js';
 import { owl, greeting, confetti, toast, cheers, consoles, pick } from './fun.js';
+import { campusFor } from './campus.js';
 
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s);
@@ -19,9 +20,11 @@ const inGroup = (s, g) => g === 'all' || s.group === 'all' || s.group === g || (
 
 /* ---------------- layout ---------------- */
 function shell(inner, crumbs = []) {
+  const campus = campusFor(location.hash.split('/').slice(0, 3).join('/') || 'home');
   app.innerHTML = `
+  <div class="campus" aria-hidden="true"><img src="${campus.img}" alt="" loading="lazy" referrerpolicy="no-referrer"><span>${campus.name}<small>${campus.place}</small></span></div>
   <header class="top">
-    <a class="logo" href="#/"><span class="logo-mark">নি</span><span>নিজে শিখি</span></a>
+    <a class="logo" href="#/"><span class="logo-mark">নি</span><span class="logo-t">নিজে শিখি</span></a>
     <div class="search">
       <input id="q" type="search" placeholder="টপিক খুঁজো… যেমন: মূলদ সংখ্যা" autocomplete="off" aria-label="টপিক খুঁজো">
       <div id="qres" class="qres" hidden></div>
@@ -29,7 +32,7 @@ function shell(inner, crumbs = []) {
   </header>
   ${crumbs.length ? `<nav class="crumbs">${crumbs.map((c, i) => i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a><span>›</span>` : `<b>${esc(c[0])}</b>`).join('')}</nav>` : ''}
   <main>${inner}</main>
-  <footer class="foot">নিজে শিখি · নিজের গতিতে, নিজের মতো করে শেখো। তোমার অগ্রগতি এই ব্রাউজারেই সেভ থাকে।</footer>`;
+  <footer class="foot"><p>পেছনের ছবিগুলো দেশের নানা বিশ্ববিদ্যালয়ের। আজ যেটা পড়ছো, সেটাই একদিন তোমাকে ওখানে নিয়ে যাবে।</p><small>পেছনের ছবি: ${campus.place}, ${campus.name} · ছবি <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(campus.file)}" target="_blank" rel="noopener">${campus.author}</a>, ${campus.license}, উইকিমিডিয়া কমন্স</small><small>নিজে শিখি · তোমার অগ্রগতি এই ব্রাউজারেই জমা থাকে</small></footer>`;
   wireSearch();
   window.scrollTo(0, 0);
 }
@@ -58,14 +61,14 @@ function home() {
   shell(`
   <section class="hero">
     <div>
-      <div class="hello">${owl('wink', 64)}<span class="bubble">${greeting()}</span></div>
-      <h1>নিজে পড়ো, নিজে বোঝো,<br><span class="hl">নিজেই যাচাই করো।</span></h1>
-      <p class="lead">গল্পের মতো সহজ ভাষায় প্রতিটা টপিক। ছোট ছোট ধাপ, মজার উদাহরণ, আর প্রশ্নের উত্তর দিলেই সাথে সাথে জানবে ঠিক হলো কি না। পরীক্ষার জন্য যা লাগবে, সব এখানেই।</p>
+      <p class="hand-note">${greeting()}</p>
+      <h1>বই খোলো, <span class="hl">নিজে বোঝো</span>,<br>তারপর নিজেকেই প্রশ্ন করো।</h1>
+      <p class="lead">স্যারের কাছে না গিয়েও যেন পড়াটা বুঝে ফেলো, সেই ভেবে প্রতিটা টপিক লেখা। খাতায় যেভাবে নোট করো, ঠিক সেভাবে ছোট ছোট করে বোঝানো। শেষে কয়েকটা প্রশ্ন, উত্তর দিলেই দেখবে কোথায় ভুল হলো আর কেন।</p>
       <div class="hero-btns"><a class="btn big" href="${last ? topicHref(last) : href('class-9')}">${last ? 'যেখানে ছিলে, সেখান থেকে →' : 'চলো শুরু করি →'}</a></div>
-      <div class="badges"><span>📖 সহজ বাংলা</span><span>✅ সাথে সাথে উত্তর যাচাই</span><span>🧠 মনে রাখার কৌশল</span><span>📝 পরীক্ষার প্রস্তুতি</span></div>
+      <ul class="ticks"><li>ষষ্ঠ থেকে দশম শ্রেণি</li><li>সহজ বাংলায়</li><li>প্রতিটা প্রশ্নের ব্যাখ্যা</li></ul>
     </div>
     <div class="hero-card">
-      <div class="hero-owl">${owl('happy', 110)}</div>
+      <span class="tape"></span>
       ${last ? `<p class="mini">যেখানে থেমেছিলে</p><a class="cont" href="${topicHref(last)}"><b>${esc(last.title)}</b><small>${esc(subjectOf(last.cls, last.subject)?.name || '')} · অধ্যায় ${bn(last.chapter)}</small><span>আবার শুরু করো →</span></a>`
               : `<p class="mini">শুরু করো</p><a class="cont" href="${href('class-9')}"><b>নবম শ্রেণি</b><small>বিষয় বেছে নাও, প্রথম টপিক থেকে শুরু করো</small><span>চলো শুরু করি →</span></a>`}
       <div class="stats"><div><b>${bn(doneAll)}</b><small>টপিক শেষ</small></div><div><b>${bn(streak)}</b><small>দিন টানা পড়া</small></div><div><b>${bn(UNIQUE_TOPICS.length)}</b><small>মোট টপিক</small></div></div>
@@ -78,9 +81,12 @@ function home() {
       : `<div class="cls off"><span class="cls-n">${c.short}</span><b>${c.name}</b><small>শীঘ্রই আসছে</small></div>`).join('')}
   </div>
   <section class="how">
-    <div><span>১</span><b>পড়ো</b><p>ছোট ছোট অংশে ভাগ করা ব্যাখ্যা, ছবি আর উদাহরণ।</p></div>
-    <div><span>২</span><b>যাচাই করো</b><p>প্রতিটা অংশের পরে প্রশ্ন, উত্তর দিলেই জানবে ঠিক না ভুল আর কেন।</p></div>
-    <div><span>৩</span><b>এগিয়ে যাও</b><p>টপিক শেষ হলে টিক দাও, তোমার অগ্রগতি জমা থাকবে।</p></div>
+    <h2 class="sec">কীভাবে পড়বে</h2>
+    <ol>
+      <li><b>আগে পুরোটা একবার পড়ো।</b> না বুঝলে থেমো না, শেষ পর্যন্ত যাও।</li>
+      <li><b>খাতায় নিজের ভাষায় লেখো।</b> হলুদ দাগ দেওয়া কথাগুলোই আসল।</li>
+      <li><b>প্রশ্নগুলোর উত্তর দাও।</b> ভুল হলে ব্যাখ্যা পড়ো, তারপর আবার চেষ্টা করো।</li>
+    </ol>
   </section>`);
 }
 
@@ -148,7 +154,7 @@ function topicPage(cls, sid, chapNo, slug) {
     </aside>
     <article class="topic" style="--c:${s.color}">
       <header class="topic-h">
-        <div class="topic-tags"><span class="tag" style="--c:${s.color}">${esc(s.glyph)} ${esc(s.name)}</span><span class="tag plain">অধ্যায় ${bn(t.chapter)} · টপিক ${bn(siblings.indexOf(t) + 1)}/${bn(siblings.length)}</span>${t.minutes ? `<span class="tag plain">⏱ ${bn(t.minutes)} মিনিট</span>` : ''}</div>
+        <div class="topic-tags"><span class="tag" style="--c:${s.color}">${esc(s.glyph)} ${esc(s.name)}</span><span class="tag plain">অধ্যায় ${bn(t.chapter)} · টপিক ${bn(siblings.indexOf(t) + 1)}/${bn(siblings.length)}</span>${t.minutes ? `<span class="tag plain">${bn(t.minutes)} মিনিট</span>` : ''}</div>
         <h1>${esc(t.title)}</h1>
       </header>
       <div class="learn" id="learn"></div>
@@ -200,8 +206,8 @@ function topicPage(cls, sid, chapNo, slug) {
       const ok = o.dataset.ok === '1';
       progress.answer(t.id, qid, ok); reveal(o); showScore();
       const q = progress.quiz(t.id);
-      if (q.total === n && q.right === n) { confetti(); toast(`🎉 সবগুলো ঠিক! তুমি তো জিনিয়াস!`); }
-      else toast(ok ? `✅ ${pick(cheers)}` : `💪 ${pick(consoles)}`, ok ? 'ok' : 'bad');
+      if (q.total === n && q.right === n) { confetti(); toast(`সবগুলো ঠিক। এবার পরের টপিকে যাও।`); }
+      else toast(pick(ok ? cheers : consoles), ok ? 'ok' : 'bad');
     });
   });
   const showScore = () => {
@@ -209,7 +215,7 @@ function topicPage(cls, sid, chapNo, slug) {
     const q = progress.quiz(t.id);
     $('#score').innerHTML = q.total < n
       ? `<div class="dots">${[...Array(n)].map((_, k) => `<i class="${k < q.total ? 'on' : ''}"></i>`).join('')}</div><span>প্রশ্নের উত্তর দিয়েছো ${bn(q.total)}/${bn(n)}</span>`
-      : `<span class="${q.right === n ? 'all' : ''}">${q.right === n ? '🎉 দারুণ! সবগুলো ঠিক' : `${bn(q.right)}/${bn(n)} ঠিক হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও`}</span><button class="link" id="retry">আবার চেষ্টা করো</button>`;
+      : `<span class="${q.right === n ? 'all' : ''}">${q.right === n ? 'সবগুলো ঠিক হয়েছে' : `${bn(q.right)}/${bn(n)} ঠিক হয়েছে। ভুলগুলোর ব্যাখ্যা আরেকবার পড়ে নাও`}</span><button class="link" id="retry">আবার চেষ্টা করো</button>`;
     const r = $('#retry'); if (r) r.onclick = () => { progress.resetQuiz(t.id); topicPage(cls, sid, chapNo, slug); };
   };
   showScore();
@@ -220,7 +226,7 @@ function topicPage(cls, sid, chapNo, slug) {
     $('.finish-card .owl').outerHTML = owl(done ? 'cheer' : 'happy', 92);
     const li = app.querySelector('.side a.cur'); li.classList.toggle('done', done);
     li.querySelector('.tick').textContent = done ? '' : bn(siblings.indexOf(t) + 1);
-    if (done) { confetti(); toast(next ? '🌟 একটা টপিক শেষ! পরেরটায় চলো' : '🏆 এই বিষয়ের সব টপিক শেষ!'); }
+    if (done) { confetti(); toast(next ? 'একটা টপিক শেষ। পরেরটায় চলো।' : 'এই বিষয়ের সব টপিক শেষ!'); }
   };
 }
 
