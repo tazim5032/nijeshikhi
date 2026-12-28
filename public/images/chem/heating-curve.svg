@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="Hind Siliguri, sans-serif">
+  <rect width="560" height="330" rx="14" fill="#fffdf6"/>
+  <g stroke="#e8e2d6" stroke-width="1"><line x1="70" y1="235" x2="530" y2="235"/><line x1="70" y1="85" x2="530" y2="85"/></g>
+  <line x1="70" y1="290" x2="530" y2="290" stroke="#1d2433" stroke-width="2"/>
+  <line x1="70" y1="290" x2="70" y2="30" stroke="#1d2433" stroke-width="2"/>
+  <path d="M530 290l-9-5v10zM70 30l-5 9h10z" fill="#1d2433"/>
+  <text x="520" y="315" font-size="15" text-anchor="end" fill="#1d2433">সময় →</text>
+  <text x="18" y="24" font-size="14" fill="#1d2433">তাপমাত্রা (°C)</text>
+  <g font-size="14" fill="#4b5363" text-anchor="end"><text x="62" y="90">১০০</text><text x="62" y="240">০</text><text x="62" y="282">−১০</text></g>
+  <path d="M80 278 L130 235 L230 235 L330 85 L470 85 L520 50" fill="none" stroke="#0f9b8a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M130 235 L230 235" stroke="#ef476f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M330 85 L470 85" stroke="#ef476f" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#1d2433" font-size="16" font-weight="700"><text x="72" y="300">A</text><text x="124" y="226">B</text><text x="226" y="226">C</text><text x="322" y="76">D</text><text x="466" y="76">E</text><text x="522" y="44">F</text></g>
+  <g font-size="13" fill="#1d2433">
+    <text x="180" y="256" text-anchor="middle">বরফ গলছে</text><text x="180" y="272" text-anchor="middle" fill="#ef476f">তাপমাত্রা স্থির (০°C)</text>
+    <text x="400" y="106" text-anchor="middle">পানি ফুটছে</text><text x="400" y="122" text-anchor="middle" fill="#ef476f">তাপমাত্রা স্থির (১০০°C)</text>
+    <text x="96" y="262" text-anchor="end" font-size="12">বরফ</text>
+    <text x="292" y="170" font-size="12">পানি গরম হচ্ছে</text>
+    <text x="478" y="58" font-size="12" text-anchor="end">বাষ্প</text>
+  </g>
+</svg>

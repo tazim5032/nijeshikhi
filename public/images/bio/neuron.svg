@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" font-family="Hind Siliguri, sans-serif">
+  <rect width="600" height="220" rx="14" fill="#fffdf6"/>
+  <g stroke="#7b51b5" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M95 110 L50 60 M70 82 L40 85 M95 110 L45 150 M65 133 L35 120 M95 110 L60 30 M95 110 L40 110 M95 110 L80 180"/>
+  </g>
+  <circle cx="105" cy="110" r="34" fill="#d7c4f0" stroke="#7b51b5" stroke-width="3"/>
+  <circle cx="105" cy="110" r="12" fill="#7b51b5"/>
+  <path d="M139 110 H470" stroke="#7b51b5" stroke-width="5"/>
+  <g fill="#ffd97a" stroke="#d29b00" stroke-width="1.5">
+    <rect x="170" y="100" width="50" height="20" rx="10"/><rect x="235" y="100" width="50" height="20" rx="10"/><rect x="300" y="100" width="50" height="20" rx="10"/><rect x="365" y="100" width="50" height="20" rx="10"/>
+  </g>
+  <g stroke="#7b51b5" stroke-width="3" fill="none" stroke-linecap="round"><path d="M470 110 L520 70 M470 110 L530 110 M470 110 L520 150"/></g>
+  <g fill="#ef476f"><circle cx="522" cy="68" r="6"/><circle cx="533" cy="110" r="6"/><circle cx="522" cy="152" r="6"/></g>
+  <g font-size="13" fill="#1d2433" text-anchor="middle">
+    <text x="55" y="200">ডেনড্রাইট</text>
+    <text x="105" y="66">কোষদেহ (সেল বডি)</text>
+    <text x="105" y="114" fill="#fff" font-size="10">নিউক্লিয়াস</text>
+    <text x="290" y="88">মায়েলিন আবরণ</text>
+    <text x="290" y="150">অ্যাক্সন</text>
+    <text x="530" y="192">অ্যাক্সন প্রান্ত</text>
+  </g>
+  <path d="M200 175 H380" stroke="#0f9b8a" stroke-width="2.5"/><path d="M380 175 l-10 -5 v10z" fill="#0f9b8a"/>
+  <text x="290" y="200" text-anchor="middle" font-size="12" fill="#0b6e62">সংবেদ চলার দিক: ডেনড্রাইট → কোষদেহ → অ্যাক্সন</text>
+</svg>

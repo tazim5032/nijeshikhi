@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" font-family="Hind Siliguri, sans-serif">
+  <rect width="560" height="260" rx="14" fill="#fffdf6"/>
+  <line x1="20" y1="215" x2="540" y2="215" stroke="#6b8e23" stroke-width="3"/>
+  <rect x="400" y="45" width="40" height="170" fill="#d8dde6" stroke="#4b5363" stroke-width="2"/>
+  <text x="420" y="38" text-anchor="middle" font-size="13">দালান</text>
+  <circle cx="110" cy="205" r="7" fill="#1d2433"/>
+  <text x="100" y="238" font-size="13">দর্শক (A)</text>
+  <line x1="110" y1="205" x2="400" y2="205" stroke="#4b5363" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <line x1="110" y1="205" x2="400" y2="45" stroke="#ef476f" stroke-width="2.5"/>
+  <path d="M170 205 A60 60 0 0 0 162 176" fill="none" stroke="#ef476f" stroke-width="2.5"/>
+  <text x="176" y="196" font-size="14" fill="#c2185b">উন্নতি কোণ θ</text>
+  <text x="250" y="120" font-size="13" fill="#c2185b" transform="rotate(-29 250 120)">দৃষ্টিরেখা</text>
+  <text x="255" y="232" text-anchor="middle" font-size="13" fill="#0b4f6c">অনুভূমিক দূরত্ব d</text>
+  <text x="448" y="130" font-size="13" fill="#b45309">উচ্চতা h</text>
+  <text x="300" y="30" font-size="13" fill="#1d2433">tan θ = h ÷ d</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" font-family="Hind Siliguri, sans-serif">
+  <rect width="480" height="310" rx="14" fill="#fffdf6"/>
+  <polygon points="160,190 256,190 256,286 160,286" fill="#cfe8ff" stroke="#118ab2" stroke-width="2"/>
+  <polygon points="160,118 160,190 88,190 88,118" fill="#ffe0e9" stroke="#ef476f" stroke-width="2"/>
+  <polygon points="160,118 256,190 328,94 232,22" fill="#fff1d6" stroke="#f4a261" stroke-width="2"/>
+  <polygon points="160,118 160,190 256,190" fill="#eaf6f4" stroke="#1d2433" stroke-width="2.5"/>
+  <rect x="160" y="178" width="12" height="12" fill="none" stroke="#1d2433" stroke-width="1.5"/>
+  <text x="208" y="230" text-anchor="middle" font-size="13" fill="#0b4f6c">a = 4</text>
+  <text x="208" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#0b4f6c">a² = 16</text>
+  <text x="124" y="148" text-anchor="middle" font-size="13" fill="#c2185b">b = 3</text>
+  <text x="124" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#c2185b">b² = 9</text>
+  <text x="244" y="98" text-anchor="middle" font-size="13" fill="#b45309">c = 5</text>
+  <text x="244" y="120" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">c² = 25</text>
+  <g font-size="14" fill="#1d2433">
+    <text x="345" y="200">a² + b² = c²</text>
+    <text x="345" y="224">16 + 9 = 25 ✓</text>
+    <text x="345" y="254" font-size="12" fill="#4b5363">c = অতিভুজ</text>
+  </g>
+</svg>

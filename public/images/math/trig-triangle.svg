@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" font-family="Hind Siliguri, sans-serif">
+  <rect width="520" height="260" rx="14" fill="#fffdf6"/>
+  <polygon points="60,210 360,210 360,40" fill="#eaf6f4" stroke="#1d2433" stroke-width="2.5"/>
+  <rect x="340" y="190" width="20" height="20" fill="none" stroke="#1d2433" stroke-width="1.5"/>
+  <path d="M110 210 A50 50 0 0 0 103 186" fill="none" stroke="#ef476f" stroke-width="2.5"/>
+  <text x="118" y="200" font-size="18" fill="#c2185b" font-style="italic">θ</text>
+  <g font-size="15" font-weight="700"><text x="42" y="228">A</text><text x="366" y="228">B</text><text x="366" y="38">C</text></g>
+  <text x="210" y="234" text-anchor="middle" font-size="14" fill="#0b4f6c">সন্নিহিত বাহু (ভূমি) AB</text>
+  <text x="372" y="130" font-size="14" fill="#b45309">বিপরীত বাহু</text>
+  <text x="372" y="148" font-size="14" fill="#b45309">(লম্ব) BC</text>
+  <text x="150" y="110" font-size="14" fill="#5b3a91" transform="rotate(-29 150 110)">অতিভুজ AC</text>
+</svg>

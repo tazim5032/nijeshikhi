@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" font-family="Hind Siliguri, sans-serif">
+  <rect width="560" height="240" rx="14" fill="#fffdf6"/>
+  <line x1="30" y1="120" x2="530" y2="120" stroke="#cfc6b4" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M40 120 C65 40, 105 40, 130 120 S195 200, 220 120 S285 40, 310 120 S375 200, 400 120 S465 40, 490 120" fill="none" stroke="#118ab2" stroke-width="4"/>
+  <g fill="#ef476f"><circle cx="85" cy="60" r="5"/><circle cx="265" cy="60" r="5"/><circle cx="175" cy="180" r="5"/></g>
+  <g font-size="14" fill="#1d2433">
+    <text x="85" y="45" text-anchor="middle">তরঙ্গশীর্ষ</text><text x="175" y="210" text-anchor="middle">তরঙ্গপাদ</text>
+  </g>
+  <g stroke="#0f9b8a" stroke-width="2"><line x1="85" y1="28" x2="265" y2="28"/><line x1="85" y1="22" x2="85" y2="34"/><line x1="265" y1="22" x2="265" y2="34"/></g>
+  <text x="175" y="22" text-anchor="middle" font-size="14" fill="#0b6e62" font-weight="700">তরঙ্গদৈর্ঘ্য λ</text>
+  <g stroke="#f4a261" stroke-width="2"><line x1="330" y1="120" x2="330" y2="60"/><line x1="324" y1="60" x2="336" y2="60"/><line x1="324" y1="120" x2="336" y2="120"/></g>
+  <text x="340" y="95" font-size="14" fill="#b45309" font-weight="700">বিস্তার</text>
+  <text x="520" y="140" text-anchor="end" font-size="13" fill="#4b5363">→ তরঙ্গের গতির দিক</text>
+</svg>
