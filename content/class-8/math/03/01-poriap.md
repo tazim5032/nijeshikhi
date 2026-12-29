@@ -17,10 +17,14 @@ time: 15
 | **ট্রাপিজিয়াম** | $\frac{1}{2} \times$ (সমান্তরাল বাহুদ্বয়ের যোগফল) $\times$ উচ্চতা |
 
 :::example একটি ট্রাপিজিয়ামের সমান্তরাল বাহু ১২ cm ও ৮ cm, উচ্চতা ৫ cm। ক্ষেত্রফল কত?
+![চিত্র](images/math/g/c8-trap.svg)
+
 $$\frac{1}{2} \times (12 + 8) \times 5 = 50 \text{ cm}^2$$
 :::
 
 :::example রম্বসের কর্ণ দুটি ১০ cm ও ১৬ cm। ক্ষেত্রফল কত?
+![চিত্র](images/math/g/c8-rhombus.svg)
+
 $$\frac{1}{2} \times 10 \times 16 = 80 \text{ cm}^2$$
 :::
 
@@ -34,6 +38,8 @@ $$\frac{1}{2} \times 10 \times 16 = 80 \text{ cm}^2$$
 ($\pi \approx \frac{22}{7}$ বা $3.1416$)
 
 :::example ৭ cm ব্যাসার্ধের বৃত্তের পরিধি ও ক্ষেত্রফল
+![চিত্র](images/math/g/c8-circle.svg)
+
 - পরিধি = $2 \times \frac{22}{7} \times 7 = 44$ cm
 - ক্ষেত্রফল = $\frac{22}{7} \times 7^2 = 154$ cm²
 :::

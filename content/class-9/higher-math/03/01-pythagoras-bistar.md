@@ -57,6 +57,8 @@ $$AB^2 + AC^2 = 2(AD^2 + BD^2)$$
 :::
 
 :::example $\triangle ABC$ এ $AB = 6$, $AC = 8$, $BC = 10$। মধ্যমা $AD$ এর দৈর্ঘ্য কত?
+![চিত্র](images/math/g/hm-median.svg)
+
 $BD = 5$
 
 $36 + 64 = 2(AD^2 + 25) \Rightarrow 100 = 2AD^2 + 50 \Rightarrow AD^2 = 25 \Rightarrow AD = 5$

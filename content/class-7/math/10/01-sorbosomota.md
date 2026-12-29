@@ -43,6 +43,8 @@ SAS এ কোণটিকে অবশ্যই দুই বাহুর **ম
 $$\triangle ABC \sim \triangle DEF \Rightarrow \frac{AB}{DE} = \frac{BC}{EF} = \frac{CA}{FD}$$
 
 :::example △ABC ~ △DEF, যেখানে AB = ৪ cm, BC = ৬ cm, DE = ৮ cm। EF কত?
+![চিত্র](images/math/g/c7-sim.svg)
+
 $$\frac{AB}{DE} = \frac{BC}{EF} \Rightarrow \frac{4}{8} = \frac{6}{EF} \Rightarrow EF = 12 \text{ cm}$$
 :::
 

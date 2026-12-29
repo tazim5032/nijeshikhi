@@ -1,0 +1,21 @@
+// higher math + class 6-8 geometry figures -> public/images/math/g
+import { geo } from './geo.mjs';
+const D = 'E:/claude/nijeshikhi/public/images/math/g/';
+const F = {
+ 'hm-median': { pts: { B: [0, 0], C: [10, 0], A: [3.6, 4.8], D: [5, 0] }, segs: ['AB', 'AC', 'BC', 'AD!'], ticks: [{ s: 'BD' }, { s: 'DC' }], angles: [{ v: 'A', a: 'B', b: 'C', right: true }], seglabels: [['AB', '৬'], ['AC', '৮'], ['BC', '১০'], ['AD', 'AD = ?']], labels: { D: 's' }, W: 420, H: 280 },
+ 'hm-centroid': { pts: { A: [3, 6], B: [0, 0], C: [8, 0], D: [4, 0], E: [5.5, 3], F: [1.5, 3], G: [3.667, 2] }, segs: ['AB', 'BC', 'CA', 'AD!', 'BE', 'CF'], ticks: [{ s: 'BD' }, { s: 'DC' }], labels: { G: 'e', D: 's', E: 'ne', F: 'nw' }, texts: [{ p: [6.6, 5.2], t: 'AG : GD = 2 : 1', c: '#b4553a' }], W: 400, H: 300 },
+ 'hm-circum': { pts: { O: [0, 0], A: [-5, 0], B: [5, 0], C: [-1.4, 4.8] }, circles: [{ c: 'O', r: 5 }], segs: ['AB!', 'AC', 'CB'], angles: [{ v: 'C', a: 'A', b: 'B', right: true }], seglabels: [['AB', 'অতিভুজ = ব্যাস']], labels: { O: 's' }, W: 340, H: 300 },
+ 'solid-prism': { pts: { A: [0, 0], B: [4, 0], C: [1.4, 1.6], D: [0, 4], E: [4, 4], F: [1.4, 5.6] }, hide: ['A', 'B', 'C', 'D', 'E', 'F'], polys: [{ p: 'DEF' }], segs: ['AB', 'AD', 'BE', 'DE', 'EF', 'FD'], dash: ['AC', 'CB', 'CF'], seglabels: [['AB', '৪ cm'], ['AD', 'উচ্চতা', true]], texts: [{ p: [2, -1.4], t: 'ভূমি: ৩-৪-৫ ত্রিভুজ', fs: 12 }], W: 300, H: 300 },
+ 'solid-pyramid': { pts: { A: [0, 0], B: [6, 0], C: [8, 2], D: [2, 2], P: [4, 7], O: [4, 1] }, hide: ['A', 'B', 'C', 'D'], segs: ['AB', 'BC', 'PA', 'PB', 'PC'], dash: ['AD', 'DC', 'PD', 'PO'], seglabels: [['AB', '৬ m', true], ['PO', 'h']], angles: [{ v: 'O', a: 'B', b: 'P', right: true }], W: 340, H: 320 },
+ 'solid-cone': { pts: { V: [0, 8], O: [0, 0], L: [-3.5, 0], R: [3.5, 0] }, hide: ['L', 'R'], ells: [{ c: 'O', rx: 3.5, ry: 0.9, half: true }], segs: ['VL', 'VR'], dash: ['VO', 'OR'], seglabels: [['VO', 'h = ২৪'], ['OR', 'r = ৭', true], ['VR', 'l']], W: 280, H: 320 },
+ 'solid-sphere': { pts: { O: [0, 0], R: [5, 0] }, hide: ['R'], circles: [{ c: 'O', r: 5 }], ells: [{ c: 'O', rx: 5, ry: 1.3, half: true }], dash: ['OR'], seglabels: [['OR', 'r = ২১ cm']], W: 300, H: 300 },
+ 'c7-tri': { pts: { B: [0, 0], C: [7, 0], A: [2.4, 5.1] }, segs: ['AB', 'BC', 'CA'], angles: [{ v: 'B', a: 'C', b: 'A', label: '৬৫°' }, { v: 'C', a: 'A', b: 'B', label: '৫৫°' }, { v: 'A', a: 'B', b: 'C', label: '?' }], W: 340, H: 270 },
+ 'c7-sim': { pts: { B: [0, 0], C: [6, 0], A: [1.5, 3.5], E: [9, 0], F: [21, 0], D: [12, 7] }, segs: ['AB', 'BC', 'CA', 'DE', 'EF', 'FD'], seglabels: [['AB', '৪ cm'], ['BC', '৬ cm'], ['DE', '৮ cm'], ['EF', '?']], angles: [{ v: 'B', a: 'C', b: 'A' }, { v: 'E', a: 'F', b: 'D' }], W: 500, H: 260 },
+ 'c7-field': { pts: { A: [0, 0], B: [50, 0], C: [50, 30], D: [0, 30] }, hide: ['A', 'B', 'C', 'D'], polys: [{ p: 'ABCD', fill: '#e8f0e0' }], segs: ['AB', 'BC', 'CD', 'DA'], seglabels: [['AB', 'দৈর্ঘ্য ৫০ m'], ['BC', 'প্রস্থ ৩০ m', true]], angles: [{ v: 'A', a: 'B', b: 'D', right: true }, { v: 'C', a: 'D', b: 'B', right: true }], W: 420, H: 280 },
+ 'c8-trap': { pts: { A: [2, 6], B: [10, 6], C: [12, 0], D: [0, 0], H: [2, 0] }, hide: ['H'], polys: [{ p: 'ABCD' }], segs: ['AB', 'BC', 'CD', 'DA'], dash: ['AH'], angles: [{ v: 'H', a: 'C', b: 'A', right: true }], seglabels: [['AB', '৮ cm', true], ['DC', '১২ cm'], ['AH', 'h']], W: 400, H: 250 },
+ 'c8-rhombus': { pts: { A: [0, 5], B: [8, 0], C: [0, -5], D: [-8, 0], O: [0, 0] }, hide: ['O'], polys: [{ p: 'ABCD' }], segs: ['AB', 'BC', 'CD', 'DA'], dash: ['AC', 'BD'], angles: [{ v: 'O', a: 'B', b: 'A', right: true }], texts: [{ p: [0.9, 2.6], t: '১০', c: '#16294a' }, { p: [-4, 0.5], t: '১৬', c: '#16294a' }], W: 380, H: 260 },
+ 'c8-circle': { pts: { O: [0, 0], A: [7, 0] }, circles: [{ c: 'O', r: 7 }], segs: ['OA!'], seglabels: [['OA', 'r = ৭ cm']], labels: { O: 'w' }, W: 280, H: 280 },
+ 'c8-para': { pts: { A: [0, 0], B: [7, 0], C: [9.5, 4], D: [2.5, 4] }, polys: [{ p: 'ABCD' }], segs: ['AB', 'BC', 'CD', 'DA'], angles: [{ v: 'A', a: 'B', b: 'D', label: '৭০°' }, { v: 'B', a: 'C', b: 'A', label: '?' }, { v: 'C', a: 'D', b: 'B', label: '?' }, { v: 'D', a: 'A', b: 'C', label: '?' }], W: 400, H: 240 },
+};
+for (const [n, s] of Object.entries(F)) geo({ file: D + n + '.svg', ...s });
+console.log('ok', Object.keys(F).length);
