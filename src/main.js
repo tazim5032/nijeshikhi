@@ -5,6 +5,7 @@ import { TOPICS, UNIQUE_TOPICS, topicsOf, renderTopic } from './content.js';
 import { progress } from './progress.js';
 import { owl, greeting, confetti, toast, cheers, consoles, pick } from './fun.js';
 import { campusFor } from './campus.js';
+import { mountLabs } from './labs.js';
 
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s);
@@ -181,6 +182,9 @@ function topicPage(cls, sid, chapNo, slug) {
     $('#learn').querySelectorAll('a').forEach(a => a.onclick = () => document.getElementById(a.dataset.to).scrollIntoView({ behavior: 'smooth', block: 'start' }));
   } else $('#learn').remove();
 
+  mountLabs(app);
+  stepper(app);
+
   // reading progress bar
   const bar = $('#readbar'), art = $('.topic');
   const onScroll = () => {
@@ -228,6 +232,32 @@ function topicPage(cls, sid, chapNo, slug) {
     li.querySelector('.tick').textContent = done ? '' : bn(siblings.indexOf(t) + 1);
     if (done) { confetti(); toast(next ? 'একটা টপিক শেষ। পরেরটায় চলো।' : 'এই বিষয়ের সব টপিক শেষ!'); }
   };
+}
+
+// worked examples: think first, then open the solution one step at a time
+function stepper(root) {
+  root.querySelectorAll('.box-example').forEach(box => {
+    const kids = [...box.children].filter(k => !k.classList.contains('box-h'));
+    const isFig = k => k.tagName === 'P' && k.children.length === 1 && k.firstElementChild.tagName === 'IMG' && !k.textContent.trim();
+    let start = 0;
+    while (start < kids.length && isFig(kids[start])) start++;
+    const steps = kids.slice(start);
+    if (steps.length < 2) return;
+    steps.forEach(k => { k.hidden = true; k.classList.add('step'); });
+    const bar = document.createElement('div');
+    bar.className = 'step-bar';
+    bar.innerHTML = `<span>আগে নিজে খাতায় চেষ্টা করো, তারপর মিলিয়ে নাও।</span><button class="btn sm" data-a="one">প্রথম ধাপ দেখো</button><button class="link" data-a="all">পুরো সমাধান</button>`;
+    box.appendChild(bar);
+    let shown = 0;
+    const show = n => {
+      shown = n;
+      steps.forEach((k, i) => { k.hidden = i >= n; });
+      if (n >= steps.length) return bar.remove();
+      bar.querySelector('span').textContent = `ধাপ ${bn(n)}/${bn(steps.length)} — পরের ধাপটা আন্দাজ করতে পারো?`;
+      bar.querySelector('[data-a=one]').textContent = 'পরের ধাপ';
+    };
+    bar.onclick = e => { const a = e.target.dataset.a; if (a === 'one') show(shown + 1); if (a === 'all') show(steps.length); };
+  });
 }
 
 function notFound() {

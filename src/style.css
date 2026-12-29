@@ -513,3 +513,26 @@ body { background: var(--paper); background-image: none; color: var(--ink); font
 
 /* geometry figures (tools/geo.mjs): natural size, no shadow, centred */
 .prose img[src*="/math/g/"] { width: auto; max-width: min(100%, 440px); max-height: 300px; height: auto; object-fit: contain; box-shadow: none; display: block; margin: 8px auto 12px; }
+
+/* ---- step-by-step worked examples ---- */
+.step-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 10px; padding: 8px 10px; border: 1px dashed #b9cfc2; border-radius: 8px; background: #fffdf7; font-size: .92rem; color: #4a5a52; }
+.step-bar span { flex: 1 1 220px; }
+.btn.sm { padding: 5px 14px; font-size: .9rem; }
+.step:not([hidden]) { animation: stepIn .35s ease; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ---- নিজে করে দেখো labs ---- */
+.lab { margin: 22px 0; border: 1px solid #d8cfb6; border-radius: 12px; background: #fffdf7; overflow: hidden; }
+.lab-h { padding: 10px 16px; background: #16294a; color: #f7f1e3; font-weight: 600; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.lab-h span { background: #b8862b; color: #fff; font-size: .78rem; padding: 2px 9px; border-radius: 99px; }
+.lab-b { padding: 12px 16px 14px; }
+.lab-sl { display: grid; grid-template-columns: 110px 1fr 54px 40px; align-items: center; gap: 8px; margin: 4px 0; font-size: .93rem; }
+.lab-sl input { accent-color: #b8862b; width: 100%; }
+.lab-sl output { font-weight: 700; text-align: right; color: #16294a; }
+.lab-sl small { color: #777; }
+.lab-svg { width: 100%; max-height: 260px; display: block; margin: 8px 0; font-family: inherit; }
+.lab-read { background: #f3efe2; border-radius: 8px; padding: 9px 12px; line-height: 1.8; }
+.lab-read small { display: block; color: #5b5546; margin-top: 2px; }
+.lab-read .pill { display: inline-block; margin: 2px 8px 2px 0; padding: 1px 10px; border-radius: 99px; background: #e6e9f2; }
+.lab-read .pill.r { background: #f5e1da; } .lab-read .pill.g { background: #dfeee5; }
+@media (max-width: 560px) { .lab-sl { grid-template-columns: 78px 1fr 44px 30px; font-size: .85rem; } }
