@@ -30,6 +30,7 @@ function shell(inner, crumbs = []) {
       <input id="q" type="search" placeholder="টপিক খুঁজো… যেমন: মূলদ সংখ্যা" autocomplete="off" aria-label="টপিক খুঁজো">
       <div id="qres" class="qres" hidden></div>
     </div>
+    <a class="top-miss" href="#/mistakes" title="যে প্রশ্নগুলো ভুল হয়েছিল">ভুলের খাতা${progress.missCount() ? `<i>${bn(progress.missCount())}</i>` : ''}</a>
   </header>
   ${crumbs.length ? `<nav class="crumbs">${crumbs.map((c, i) => i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a><span>›</span>` : `<b>${esc(c[0])}</b>`).join('')}</nav>` : ''}
   <main>${inner}</main>
@@ -130,6 +131,7 @@ function subjectPage(cls, sid) {
         <details ${ts.length && d < ts.length && ts === topicsOf(cls, sid, first?.chapter) ? 'open' : ''}>
           <summary><span class="chap-no">${bn(chp.no)}</span><span class="chap-t"><b>${esc(chp.title)}</b><small>${ts.length ? `${bn(d)}/${bn(ts.length)} টপিক শেষ` : 'টপিক শীঘ্রই যোগ হবে'}</small></span>${ts.length ? `<span class="bar"><i style="width:${pct(d, ts.length)}%"></i></span>` : ''}</summary>
           ${ts.length ? `<ul class="tlist">${ts.map(t => `<li><a href="${topicHref(t)}" class="${progress.isDone(t.id) ? 'done' : ''}"><span class="tick"></span>${esc(t.title)}${t.minutes ? `<small>${bn(t.minutes)} মিনিট</small>` : ''}</a></li>`).join('')}</ul>` : ''}
+          ${mcqTotal(ts) >= 3 ? `<a class="chap-test" href="${href(cls, sid, chp.no, 'test')}">অধ্যায় যাচাই করো · ${bn(Math.min(15, mcqTotal(ts)))}টা প্রশ্ন →</a>` : ''}
         </details>
       </li>`;
     }).join('')}
@@ -165,6 +167,7 @@ function topicPage(cls, sid, chapNo, slug) {
         <div>
           <div class="score" id="score"></div>
           <button class="btn big ${progress.isDone(t.id) ? 'ok' : ''}" id="done">${progress.isDone(t.id) ? '✓ এই টপিক শেষ করেছো!' : 'টপিকটা বুঝেছি ✓'}</button>
+          ${mcqTotal(siblings) >= 3 ? `<p class="fin-more"><a href="${href(cls, sid, t.chapter, 'test')}">পুরো অধ্যায় থেকে নিজেকে যাচাই করো →</a></p>` : ''}
         </div>
       </div>
       <nav class="pn">
@@ -208,7 +211,7 @@ function topicPage(cls, sid, chapNo, slug) {
     if (qs.answered[qid] !== undefined) reveal(null);
     opts.forEach(o => o.onclick = () => {
       const ok = o.dataset.ok === '1';
-      progress.answer(t.id, qid, ok); reveal(o); showScore();
+      progress.answer(t.id, qid, ok); if (ok) progress.clearMiss(t.id, qid); else progress.addMiss(t.id, qid); missBadge(); reveal(o); showScore();
       const q = progress.quiz(t.id);
       if (q.total === n && q.right === n) { confetti(); toast(`সবগুলো ঠিক। এবার পরের টপিকে যাও।`); }
       else toast(pick(ok ? cheers : consoles), ok ? 'ok' : 'bad');
@@ -241,8 +244,15 @@ function stepper(root) {
     const isFig = k => k.tagName === 'P' && k.children.length === 1 && k.firstElementChild.tagName === 'IMG' && !k.textContent.trim();
     let start = 0;
     while (start < kids.length && isFig(kids[start])) start++;
+    // generic title ("উদাহরণ", "ধাঁধা", "Passage"...): the first paragraph is the question, keep it visible
+    const h = box.querySelector('.box-h');
+    const kept = !h || (h.textContent.trim().length < 15 && !h.querySelector('.katex'));
+    if (kept) {
+      start++;
+      while (start < kids.length && isFig(kids[start])) start++;
+    }
     const steps = kids.slice(start);
-    if (steps.length < 2) return;
+    if (steps.length < (kept ? 1 : 2)) return;
     steps.forEach(k => { k.hidden = true; k.classList.add('step'); });
     const bar = document.createElement('div');
     bar.className = 'step-bar';
@@ -260,6 +270,106 @@ function stepper(root) {
   });
 }
 
+/* ---------------- chapter test + ভুলের খাতা ---------------- */
+// every MCQ of a topic as a DOM node, tagged with its topic id
+function mcqsOf(t) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = renderTopic(t);
+  return [...tpl.content.querySelectorAll('.mcq')].map(m => { m.dataset.t = t.id; return m; });
+}
+const missBadge = () => { const a = $('.top-miss'); if (a) a.innerHTML = 'ভুলের খাতা' + (progress.missCount() ? '<i>' + bn(progress.missCount()) + '</i>' : ''); };
+const shuffled = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const mcqTotal = ts => ts.reduce((n, t) => n + (t.body.match(/^:::mcq/gm) || []).length, 0);
+function revealMcq(m, picked) {
+  m.querySelectorAll('.mcq-opt').forEach(o => { o.disabled = true; o.classList.remove('picked'); if (o.dataset.ok === '1') o.classList.add('right'); });
+  if (picked && picked.dataset.ok !== '1') picked.classList.add('wrong');
+  const ex = m.querySelector('.mcq-ex'); if (ex) ex.hidden = false;
+  m.classList.add(!picked ? 'skip' : picked.dataset.ok === '1' ? 'got' : 'miss');
+}
+
+function testPage(cls, sid, chapNo) {
+  const c = classOf(cls), s = subjectOf(cls, sid), no = +chapNo;
+  const chp = s?.chapters.find(x => x.no === no);
+  if (!c || !s || !chp) return notFound();
+  const ts = topicsOf(cls, sid, no);
+  const pool = shuffled(ts.flatMap(mcqsOf)).slice(0, 15);
+  if (pool.length < 3) return notFound();
+  shell(`
+  <div class="test" style="--c:${s.color}">
+    <div class="page-h"><h1>অধ্যায় যাচাই: ${esc(chp.title)}</h1>
+      <p>${bn(pool.length)}টা প্রশ্ন, পুরো অধ্যায় থেকে বাছাই করা। বই বন্ধ রাখো। সব উত্তর দিয়ে নিচে "ফল দেখো" চাপলে বুঝবে কোন টপিক আরেকবার পড়তে হবে।</p></div>
+    <div class="test-bar"><span id="tcount">উত্তর দিয়েছো ০/${bn(pool.length)}</span><span id="ttime">০:০০</span></div>
+    <div class="prose" id="tq"></div>
+    <div class="test-end"><button class="btn big" id="tdone">ফল দেখো</button></div>
+    <div id="tres"></div>
+  </div>`, [['হোম', '#/'], [c.name, href(cls)], [s.name, href(cls, sid)], ['অধ্যায় যাচাই']]);
+  const box = $('#tq');
+  pool.forEach((m, k) => { m.querySelector('.mcq-tag').textContent = `প্রশ্ন ${bn(k + 1)}`; box.appendChild(m); });
+  const t0 = Date.now();
+  const tick = setInterval(() => {
+    const el = $('#ttime'); if (!el) return clearInterval(tick);
+    const sec = Math.floor((Date.now() - t0) / 1000);
+    el.textContent = `${bn(Math.floor(sec / 60))}:${bn(String(sec % 60).padStart(2, '0'))}`;
+  }, 1000);
+  const picks = new Map();
+  box.querySelectorAll('.mcq').forEach(m => m.querySelectorAll('.mcq-opt').forEach(o => o.onclick = () => {
+    m.querySelectorAll('.mcq-opt').forEach(x => x.classList.toggle('picked', x === o));
+    picks.set(m, o);
+    $('#tcount').textContent = `উত্তর দিয়েছো ${bn(picks.size)}/${bn(pool.length)}`;
+  }));
+  $('#tdone').onclick = () => {
+    const left = pool.length - picks.size;
+    if (left && !$('#tdone').dataset.sure) {
+      $('#tdone').dataset.sure = 1; $('#tdone').textContent = 'তবুও ফল দেখো';
+      return toast(`এখনো ${bn(left)}টা প্রশ্ন বাকি। আন্দাজে হলেও একটা বেছে নাও।`, 'bad');
+    }
+    clearInterval(tick);
+    let right = 0; const weak = new Map();
+    pool.forEach(m => {
+      const o = picks.get(m), ok = o && o.dataset.ok === '1';
+      revealMcq(m, o || null);
+      if (ok) right++;
+      else { if (o) progress.addMiss(m.dataset.t, m.dataset.q); weak.set(m.dataset.t, (weak.get(m.dataset.t) || 0) + 1); }
+    });
+    $('.test-end').remove(); missBadge();
+    const p = pct(right, pool.length);
+    const msg = p >= 80 ? 'দারুণ! এই অধ্যায়টা তোমার আয়ত্তে।' : p >= 50 ? 'ভালো হয়েছে, তবে কয়েকটা জায়গা আরেকবার দেখে নাও।' : 'চিন্তা নেই। নিচের টপিকগুলো আরেকবার পড়ে আবার পরীক্ষা দাও।';
+    $('#tres').innerHTML = `<div class="test-res">
+      ${ring(p, 84)}
+      <div><h2>${bn(right)}/${bn(pool.length)} ঠিক</h2><p>${msg}</p>
+      ${weak.size ? `<p class="mini">যে টপিকগুলো আরেকবার পড়া দরকার:</p><ul>${[...weak].map(([id, n]) => { const t = ts.find(x => x.id === id); return `<li><a href="${topicHref(t)}">${esc(t.title)}</a> <small>(${bn(n)}টা ভুল)</small></li>`; }).join('')}</ul>` : ''}
+      <p class="mini">প্রতিটা প্রশ্নের নিচে ব্যাখ্যা খুলে গেছে। ভুলগুলো <a href="#/mistakes">ভুলের খাতায়</a> জমা হলো।</p>
+      <button class="btn" id="tagain">নতুন প্রশ্নে আবার দাও</button></div></div>`;
+    $('#tagain').onclick = () => testPage(cls, sid, chapNo);
+    if (p === 100) confetti();
+    $('#tres').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+}
+
+function mistakesPage() {
+  const list = progress.misses().map(([id, qs]) => {
+    const t = UNIQUE_TOPICS.find(x => x.id === id);
+    return t && { t, ms: mcqsOf(t).filter(m => qs.includes(m.dataset.q)) };
+  }).filter(x => x && x.ms.length);
+  shell(`
+  <div class="page-h"><h1>ভুলের খাতা</h1>
+    <p>যে প্রশ্নগুলো আগে ভুল হয়েছিল সেগুলো এখানে জমা থাকে। আবার উত্তর দাও। ঠিক হলে প্রশ্নটা খাতা থেকে মুছে যাবে।</p></div>
+  ${list.length ? list.map(({ t, ms }) => `<section class="miss-sec" data-t="${t.id}"><h2 class="sec"><a href="${topicHref(t)}">${esc(t.title)}</a> <small>${esc(subjectOf(t.cls, t.subject)?.name || '')} · ${esc(classOf(t.cls).name)}</small></h2><div class="prose"></div></section>`).join('')
+    : `<div class="empty-box"><h2>খাতা ফাঁকা</h2><p>এখনো কোনো ভুল জমা নেই। টপিকের প্রশ্ন বা অধ্যায় যাচাই দিলে ভুলগুলো এখানে আসবে।</p></div>`}`,
+  [['হোম', '#/'], ['ভুলের খাতা']]);
+  list.forEach(({ t, ms }) => {
+    const box = app.querySelector(`.miss-sec[data-t="${t.id}"] .prose`);
+    ms.forEach(m => {
+      box.appendChild(m);
+      m.querySelectorAll('.mcq-opt').forEach(o => o.onclick = () => {
+        revealMcq(m, o);
+        if (o.dataset.ok === '1') { progress.clearMiss(t.id, m.dataset.q); toast('ঠিক হয়েছে! এটা খাতা থেকে মুছে গেল।', 'ok'); missBadge(); }
+        else toast('আবার ভুল। ব্যাখ্যাটা মন দিয়ে পড়ো, পরে আবার আসবে।', 'bad');
+      });
+    });
+  });
+}
+
 function notFound() {
   shell(`<div class="empty-box"><h2>এই পাতাটা পাওয়া যায়নি</h2><p><a href="#/">হোমে ফিরে যাও</a></p></div>`);
 }
@@ -268,8 +378,10 @@ function notFound() {
 function route() {
   const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean);
   if (parts.length === 0) return home();
+  if (parts[0] === 'mistakes') return mistakesPage();
   if (parts.length === 1) return classPage(parts[0]);
   if (parts.length === 2) return subjectPage(parts[0], parts[1]);
+  if (parts.length === 4 && parts[3] === 'test') return testPage(...parts.slice(0, 3));
   if (parts.length === 4) return topicPage(...parts);
   notFound();
 }

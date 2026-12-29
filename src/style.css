@@ -536,3 +536,21 @@ body { background: var(--paper); background-image: none; color: var(--ink); font
 .lab-read .pill { display: inline-block; margin: 2px 8px 2px 0; padding: 1px 10px; border-radius: 99px; background: #e6e9f2; }
 .lab-read .pill.r { background: #f5e1da; } .lab-read .pill.g { background: #dfeee5; }
 @media (max-width: 560px) { .lab-sl { grid-template-columns: 78px 1fr 44px 30px; font-size: .85rem; } }
+
+/* chapter test + ভুলের খাতা */
+.top-miss { flex: none; text-decoration: none; font-size: 15px; font-weight: 600; color: var(--ink); padding: 6px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); white-space: nowrap; }
+.top-miss:hover { border-color: var(--brand); }
+.top-miss i { font-style: normal; display: inline-block; min-width: 20px; margin-left: 6px; padding: 0 6px; border-radius: 10px; background: var(--bad); color: #fff; font-size: 12px; text-align: center; }
+.chap-test { display: block; margin: 0 16px 14px 64px; padding: 8px 12px; border-radius: 10px; border: 1.5px dashed var(--line); color: var(--brand); font-weight: 600; text-decoration: none; }
+.chap-test:hover { border-color: var(--brand); background: #fff; }
+.fin-more { margin: 10px 0 0; } .fin-more a { color: var(--brand); font-weight: 600; }
+.test .page-h p { max-width: 720px; }
+.test-bar { position: sticky; top: 64px; z-index: 5; display: flex; justify-content: space-between; padding: 10px 16px; margin: 10px 0; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); font-weight: 600; }
+.test .prose, .miss-sec .prose { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 20px; }
+.mcq-opt.picked { border-color: var(--brand); background: #eef3fb; box-shadow: inset 0 0 0 1px var(--brand); }
+.mcq.skip { border-color: #e9d9a8; }
+.test-end { text-align: center; margin: 20px 0; }
+.test-res { display: flex; gap: 22px; align-items: flex-start; margin: 20px 0; padding: 20px 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.test-res h2 { margin: 0 0 4px; } .test-res ul { margin: 4px 0 12px; } .test-res .mini { color: var(--muted); margin: 10px 0 4px; }
+.miss-sec { margin-bottom: 18px; } .miss-sec h2 small { font-size: 14px; color: var(--muted); font-weight: 400; }
+@media (max-width: 760px) { .top-miss { font-size: 13px; padding: 5px 8px; margin-left: auto; } .search { order: 3; } .test-res { flex-direction: column; } .chap-test { margin-left: 16px; } .test-bar { top: 104px; } }

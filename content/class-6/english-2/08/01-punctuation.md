@@ -20,7 +20,7 @@ Use a capital letter for:
 | , | comma | short pause, lists |
 | ? | question mark | after a question |
 | ! | exclamation mark | strong feeling |
-| ' | apostrophe | ownership or short forms: Rina**'s** book, don**'t** |
+| ' | apostrophe | ownership or short forms: Rina<b>'s</b> book, don<b>'t</b> |
 | " " | inverted commas | exact words of a speaker |
 
 :::example Punctuate this
@@ -29,7 +29,7 @@ Use a capital letter for:
 :::
 
 :::tip Lists need commas
-"I bought rice**,** oil**,** sugar and salt." No comma before the last *and* is fine at this level.
+"I bought rice<b>,</b> oil<b>,</b> sugar and salt." No comma before the last *and* is fine at this level.
 :::
 
 :::mcq

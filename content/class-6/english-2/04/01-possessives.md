@@ -8,9 +8,9 @@ time: 9
 ## 1. Possessive nouns ('s)
 | Noun | Rule | Example |
 |---|---|---|
-| Singular | add **'s** | the boy**'s** bag |
-| Plural ending in -s | add only **'** | the boys**'** room |
-| Plural not ending in -s | add **'s** | the children**'s** toys, men**'s** shirts |
+| Singular | add **'s** | the boy<b>'s</b> bag |
+| Plural ending in -s | add only **'** | the boys<b>'</b> room |
+| Plural not ending in -s | add **'s** | the children<b>'s</b> toys, men<b>'s</b> shirts |
 
 ## 2. Possessive adjectives (before a noun)
 my, your, his, her, its, our, their → *This is **my** book.*

@@ -52,6 +52,18 @@ function withMath(src, slots) {
     .replace(/(^|[^\\$])\$([^\n$]+?)\$/g, (_, pre, tex) => pre + put(katex.renderToString(tex.trim(), { throwOnError: false })));
 }
 
+// The files mostly put the right answer second, so mix the options. Seeded by the question text,
+// so the order stays the same on every visit. "কোনোটিই নয়" / "সবগুলো" style options stay last.
+const LAST = /^(কোনোটিই|কোনটিই|সবগুলো|সবকটি|উভয়|উপরের সব|All of|None of|Both)/i;
+function shuffle(opts, seedText) {
+  let h = 2166136261;
+  for (const ch of seedText) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+  const rnd = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+  const free = opts.filter(o => !LAST.test(o.text)), pinned = opts.filter(o => LAST.test(o.text));
+  for (let i = free.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [free[i], free[j]] = [free[j], free[i]]; }
+  opts.splice(0, opts.length, ...free, ...pinned);
+}
+
 let mcqCount = 0;
 function mcq(inner) {
   const lines = inner.trim().split(/\r?\n/);
@@ -62,6 +74,7 @@ function mcq(inner) {
     else if (/^\s*>/.test(l)) expl.push(l.replace(/^\s*>\s?/, ''));
     else if (!opts.length) q.push(l);
   });
+  shuffle(opts, q.join(' '));
   const id = 'q' + (mcqCount++);
   const L = 'কখগঘঙচ';
   return `<div class="mcq" data-q="${id}">

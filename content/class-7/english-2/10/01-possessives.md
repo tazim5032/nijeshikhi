@@ -7,11 +7,11 @@ time: 9
 
 | Form | Rule | Example |
 |---|---|---|
-| Singular noun | **'s** | Rina**'s** pen, the cat**'s** tail |
-| Plural with -s | **'** only | the students**'** common room |
-| Irregular plural | **'s** | women**'s** rights, children**'s** park |
-| Two owners together | 's on the last | Rahim and Karim**'s** shop (one shop) |
-| Two owners separately | 's on both | Rahim**'s** and Karim**'s** shops |
+| Singular noun | **'s** | Rina<b>'s</b> pen, the cat<b>'s</b> tail |
+| Plural with -s | **'** only | the students<b>'</b> common room |
+| Irregular plural | **'s** | women<b>'s</b> rights, children<b>'s</b> park |
+| Two owners together | 's on the last | Rahim and Karim<b>'s</b> shop (one shop) |
+| Two owners separately | 's on both | Rahim<b>'s</b> and Karim<b>'s</b> shops |
 | Non-living things | usually **of** | the leg **of** the table |
 
 ## Possessive adjectives vs pronouns

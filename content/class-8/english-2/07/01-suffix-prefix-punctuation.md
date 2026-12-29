@@ -38,7 +38,7 @@ Education is the backbone of a nation. Without (educate) **education**, no natio
 | **Comma (,)** | তালিকা; সম্বোধন; ছোট বিরতি |
 | **Question mark (?)** | প্রশ্ন শেষে |
 | **Exclamation (!)** | আবেগ/বিস্ময় |
-| **Apostrophe (')** | possession (Rina**'s** book), সংক্ষেপ (don**'t**) |
+| **Apostrophe (')** | possession (Rina<b>'s</b> book), সংক্ষেপ (don<b>'t</b>) |
 | **Inverted commas (" ")** | direct speech |
 
 :::example নমুনা
