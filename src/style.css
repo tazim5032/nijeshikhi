@@ -554,3 +554,5 @@ body { background: var(--paper); background-image: none; color: var(--ink); font
 .test-res h2 { margin: 0 0 4px; } .test-res ul { margin: 4px 0 12px; } .test-res .mini { color: var(--muted); margin: 10px 0 4px; }
 .miss-sec { margin-bottom: 18px; } .miss-sec h2 small { font-size: 14px; color: var(--muted); font-weight: 400; }
 @media (max-width: 760px) { .top-miss { font-size: 13px; padding: 5px 8px; margin-left: auto; } .search { order: 3; } .test-res { flex-direction: column; } .chap-test { margin-left: 16px; } .test-bar { top: 104px; } }
+.answer.q summary::after { content: 'উত্তর দেখো'; display: inline-block; margin-left: 8px; font-size: .8em; font-weight: 600; color: #fff; background: var(--brand); padding: 0 9px; border-radius: 99px; vertical-align: 1px; }
+.answer.q[open] summary::after { content: 'লুকাও'; background: #9a937f; }

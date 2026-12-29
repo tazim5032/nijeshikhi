@@ -47,6 +47,89 @@ const LABS = {
     },
   },
 
+  /* ---------- integers on the number line ---------- */
+  numline: {
+    title: 'সংখ্যারেখায় লাফ দিয়ে যোগ-বিয়োগ করো',
+    html: () => `${slider('a', 'শুরু', -8, 8, 1, 3)}${slider('b', 'যোগ করো', -8, 8, 1, -5)}
+      <svg viewBox="0 0 360 130" class="lab-svg"><g id="g"></g></svg>
+      <div class="lab-read" id="read"></div>`,
+    run(el) {
+      const a = el.querySelector('#a'), b = el.querySelector('#b');
+      const sg = n => (n < 0 ? '−' : '') + bn(Math.abs(n));
+      const X = n => 180 + n * 10.5;
+      const upd = () => {
+        const A = +a.value, B = +b.value, S = A + B;
+        el.querySelector('#a-o').textContent = sg(A); el.querySelector('#b-o').textContent = (B > 0 ? '+' : '') + sg(B);
+        let g = `<line x1="8" y1="90" x2="352" y2="90" stroke="${C.ink}" stroke-width="2"/><path d="M352 90 l-8 -5 v10z M8 90 l8 -5 v10z" fill="${C.ink}"/>`;
+        for (let n = -16; n <= 16; n++) {
+          const big = n % 5 === 0;
+          g += `<line x1="${X(n)}" y1="${big ? 82 : 86}" x2="${X(n)}" y2="${big ? 98 : 94}" stroke="${C.ink}" stroke-width="${n === 0 ? 2.5 : 1.2}"/>`;
+          if (big || n === A || n === S) g += `<text x="${X(n)}" y="115" text-anchor="middle" font-size="11" fill="${n === S ? C.green : n === A ? C.blue : C.ink}" font-weight="${n === S || n === A ? 700 : 400}">${sg(n)}</text>`;
+        }
+        const h = Math.min(60, 14 + Math.abs(B) * 4);
+        if (B) g += `<path d="M${X(A)} 86 Q${(X(A) + X(S)) / 2} ${86 - h} ${X(S)} 86" fill="none" stroke="${B > 0 ? C.green : C.red}" stroke-width="2.5"/>
+          <path d="M${X(S)} 86 l${B > 0 ? -7 : 7} -6 l${B > 0 ? 2 : -2} 8z" fill="${B > 0 ? C.green : C.red}"/>
+          <text x="${(X(A) + X(S)) / 2}" y="${82 - h}" text-anchor="middle" font-size="12" fill="${B > 0 ? C.green : C.red}">${B > 0 ? 'ডানে' : 'বামে'} ${bn(Math.abs(B))} ঘর</text>`;
+        g += `<circle cx="${X(A)}" cy="90" r="5" fill="${C.blue}"/><circle cx="${X(S)}" cy="90" r="6" fill="${C.green}"/>`;
+        el.querySelector('#g').innerHTML = g;
+        el.querySelector('#read').innerHTML = `(${sg(A)}) + (${sg(B)}) = <b>${sg(S)}</b>
+          <small>${B > 0 ? 'ধনাত্মক সংখ্যা যোগ করলে ডানে যাও।' : B < 0 ? 'ঋণাত্মক সংখ্যা যোগ করলে বামে যাও। বিয়োগও তাই: ৫ − ৩ মানে ৫ থেকে বামে ৩ ঘর।' : 'শূন্য যোগ করলে কোথাও যেতে হয় না।'}</small>`;
+      };
+      a.oninput = b.oninput = upd; upd();
+    },
+  },
+
+  /* ---------- compare fractions ---------- */
+  frac: {
+    title: 'দুটো ভগ্নাংশ পাশাপাশি রেখে তুলনা করো',
+    html: () => `${slider('n1', 'প্রথমটির লব', 1, 12, 1, 2)}${slider('d1', 'প্রথমটির হর', 1, 12, 1, 3)}
+      ${slider('n2', 'দ্বিতীয়টির লব', 1, 12, 1, 3)}${slider('d2', 'দ্বিতীয়টির হর', 1, 12, 1, 4)}
+      <svg viewBox="0 0 360 120" class="lab-svg"><g id="g"></g></svg>
+      <div class="lab-read" id="read"></div>`,
+    run(el) {
+      const q = id => el.querySelector('#' + id);
+      const gcd = (x, y) => y ? gcd(y, x % y) : x;
+      const bar = (y, n, d, col) => {
+        let s = '';
+        for (let i = 0; i < d; i++) s += `<rect x="${20 + i * 320 / d}" y="${y}" width="${320 / d}" height="34" fill="${i < n ? col : C.paper}" stroke="${C.ink}" stroke-width="1.5"/>`;
+        return s;
+      };
+      const upd = () => {
+        let n1 = +q('n1').value, d1 = +q('d1').value, n2 = +q('n2').value, d2 = +q('d2').value;
+        if (n1 > d1) { n1 = d1; q('n1').value = d1; } if (n2 > d2) { n2 = d2; q('n2').value = d2; }
+        ['n1', 'd1', 'n2', 'd2'].forEach(k => q(k + '-o').textContent = bn(+q(k).value));
+        q('g').innerHTML = bar(12, n1, d1, '#9fc0e8') + bar(68, n2, d2, '#e8c98f') +
+          `<text x="345" y="35" font-size="13" text-anchor="end" fill="${C.ink}"></text>`;
+        const l = d1 * d2 / gcd(d1, d2), a = n1 * l / d1, b = n2 * l / d2;
+        const sym = a > b ? '>' : a < b ? '<' : '=';
+        q('read').innerHTML = `${bn(n1)}/${bn(d1)} ${sym} ${bn(n2)}/${bn(d2)} &nbsp; <b>কারণ ${bn(a)}/${bn(l)} ${sym} ${bn(b)}/${bn(l)}</b>
+          <small>হর সমান করলে (ল.সা.গু. ${bn(l)}) শুধু লব দেখে তুলনা করা যায়। নীল আর হলুদ দাগ কতদূর গেছে, সেটাও মিলিয়ে দেখো।</small>`;
+      };
+      ['n1', 'd1', 'n2', 'd2'].forEach(k => q(k).oninput = upd); upd();
+    },
+  },
+
+  /* ---------- percent on a 10x10 grid ---------- */
+  pct: {
+    title: '১০০ ঘরের গ্রিডে শতকরা দেখো',
+    html: () => `${slider('p', 'শতকরা', 0, 100, 1, 35, '%')}${slider('t', 'মোট পরিমাণ', 20, 1000, 10, 200, 'টাকা')}
+      <svg viewBox="0 0 360 170" class="lab-svg"><g id="g"></g></svg>
+      <div class="lab-read" id="read"></div>`,
+    run(el) {
+      const p = el.querySelector('#p'), t = el.querySelector('#t');
+      const upd = () => {
+        const P = +p.value, T = +t.value;
+        el.querySelector('#p-o').textContent = bn(P); el.querySelector('#t-o').textContent = bn(T);
+        let g = '';
+        for (let i = 0; i < 100; i++) g += `<rect x="${105 + (i % 10) * 15}" y="${8 + Math.floor(i / 10) * 15}" width="14" height="14" rx="2" fill="${i < P ? C.gold : C.soft}"/>`;
+        el.querySelector('#g').innerHTML = g;
+        el.querySelector('#read').innerHTML = `${bn(T)} টাকার ${bn(P)}% = ${bn(T)} × ${bn(P)}/১০০ = <b>${f(T * P / 100)} টাকা</b>
+          <small>১০০টা ঘরের মধ্যে ${bn(P)}টা রঙিন। শতকরা মানে "প্রতি ১০০ তে কয়টা"।</small>`;
+      };
+      p.oninput = t.oninput = upd; upd();
+    },
+  },
+
   /* ---------- trig ratios ---------- */
   trig: {
     title: 'কোণ বদলাও, অনুপাতগুলো দেখো',

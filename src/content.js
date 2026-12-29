@@ -97,7 +97,7 @@ function boxes(src, store) {
   return src.replace(/^:::(\w+)[ \t]*(.*)\r?\n([\s\S]*?)^:::[ \t]*$/gm, (_, type, title, inner) => {
     if (type === 'mcq') return put(mcq(inner));
     if (type === 'lab') { const [name, ...rest] = title.trim().split(/\s+/); return put(labHtml(name, rest.join(' '))); }
-    if (type === 'answer') return put(`<details class="answer"><summary>${title ? inline(title) : 'উত্তর দেখো'}</summary><div>${block(inner)}</div></details>`);
+    if (type === 'answer') return put(`<details class="answer${title.trim().length > 25 ? ' q' : ''}"><summary>${title ? inline(title) : 'উত্তর দেখো'}</summary><div>${block(inner)}</div></details>`);
     const [cls, label] = BOX[type] || ['note', type];
     return put(`<div class="box box-${cls}"><div class="box-h">${title ? inline(title) : esc(label)}</div>${block(inner)}</div>`);
   });
