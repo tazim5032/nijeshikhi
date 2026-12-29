@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Hind Siliguri, sans-serif">
+  <rect width="600" height="300" rx="14" fill="#fffdf6"/>
+  <!-- plant cell -->
+  <rect x="30" y="40" width="230" height="200" rx="10" fill="#e8f7d8" stroke="#3f7d20" stroke-width="7"/>
+  <rect x="38" y="48" width="214" height="184" rx="6" fill="none" stroke="#7cb342" stroke-width="2"/>
+  <rect x="95" y="85" width="110" height="110" rx="40" fill="#cfe8fb" stroke="#4a90c2" stroke-width="2"/>
+  <circle cx="225" cy="80" r="20" fill="#d7c4f0" stroke="#7b51b5" stroke-width="2"/><circle cx="225" cy="80" r="7" fill="#7b51b5"/>
+  <g fill="#43a047" stroke="#1b5e20" stroke-width="1.5"><ellipse cx="62" cy="80" rx="15" ry="8"/><ellipse cx="65" cy="205" rx="15" ry="8"/><ellipse cx="225" cy="205" rx="15" ry="8"/></g>
+  <ellipse cx="62" cy="145" rx="12" ry="6" fill="#ffb74d" stroke="#e65100"/>
+  <text x="145" y="25" text-anchor="middle" font-size="16" font-weight="700" fill="#1b5e20">উদ্ভিদ কোষ</text>
+  <g font-size="12" fill="#1d2433">
+    <text x="150" y="145" text-anchor="middle">কোষগহ্বর (বড়)</text>
+    <text x="225" y="113" text-anchor="middle">নিউক্লিয়াস</text>
+    <text x="70" y="228">ক্লোরোপ্লাস্ট</text>
+    <text x="42" y="166" font-size="9">মাইটো-</text><text x="42" y="177" font-size="9">কন্ড্রিয়া</text>
+    <text x="145" y="262" text-anchor="middle" fill="#3f7d20" font-weight="700">কোষপ্রাচীর (মোটা সবুজ দাগ) ও কোষঝিল্লি</text>
+  </g>
+  <!-- animal cell -->
+  <ellipse cx="450" cy="145" rx="120" ry="95" fill="#fde7ea" stroke="#c2185b" stroke-width="2.5"/>
+  <circle cx="450" cy="145" r="30" fill="#d7c4f0" stroke="#7b51b5" stroke-width="2"/><circle cx="450" cy="145" r="10" fill="#7b51b5"/>
+  <g fill="#ffb74d" stroke="#e65100"><ellipse cx="375" cy="115" rx="14" ry="7"/><ellipse cx="520" cy="190" rx="14" ry="7"/></g>
+  <circle cx="525" cy="105" r="9" fill="#cfe8fb" stroke="#4a90c2"/><circle cx="385" cy="190" r="7" fill="#cfe8fb" stroke="#4a90c2"/>
+  <g stroke="#00897b" stroke-width="3"><line x1="490" y1="140" x2="505" y2="140"/><line x1="497" y1="133" x2="497" y2="148"/></g>
+  <text x="450" y="25" text-anchor="middle" font-size="16" font-weight="700" fill="#ad1457">প্রাণী কোষ</text>
+  <g font-size="12" fill="#1d2433">
+    <text x="450" y="192" text-anchor="middle">নিউক্লিয়াস</text>
+    <text x="350" y="100">মাইটোকন্ড্রিয়া</text>
+    <text x="530" y="90" text-anchor="middle">ছোট কোষগহ্বর</text>
+    <text x="512" y="160">সেন্ট্রিওল</text>
+    <text x="450" y="262" text-anchor="middle" fill="#ad1457" font-weight="700">শুধু কোষঝিল্লি, কোষপ্রাচীর নেই</text>
+  </g>
+</svg>

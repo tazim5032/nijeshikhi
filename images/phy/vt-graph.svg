@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" font-family="Hind Siliguri, sans-serif">
+  <rect width="560" height="300" rx="14" fill="#fffdf6"/>
+  <line x1="60" y1="250" x2="530" y2="250" stroke="#1d2433" stroke-width="2"/><line x1="60" y1="250" x2="60" y2="25" stroke="#1d2433" stroke-width="2"/>
+  <path d="M530 250l-9-5v10zM60 25l-5 9h10z" fill="#1d2433"/>
+  <text x="520" y="275" text-anchor="end" font-size="14">সময় (s) →</text><text x="20" y="20" font-size="14">বেগ (m/s)</text>
+  <path d="M60 250 L200 100 L360 100 L480 250 Z" fill="#14a38f" opacity=".13"/>
+  <path d="M60 250 L200 100 L360 100 L480 250" fill="none" stroke="#0f9b8a" stroke-width="5" stroke-linejoin="round"/>
+  <g font-size="13" fill="#1d2433">
+    <text x="105" y="160" transform="rotate(-47 105 160)">সুষম ত্বরণ</text>
+    <text x="280" y="90" text-anchor="middle">সুষম বেগ (ত্বরণ = ০)</text>
+    <text x="440" y="165" transform="rotate(51 440 165)">মন্দন</text>
+    <text x="270" y="200" text-anchor="middle" fill="#0b6e62" font-weight="700">ক্ষেত্রফল = অতিক্রান্ত দূরত্ব</text>
+  </g>
+  <g font-size="13" fill="#4b5363" text-anchor="middle"><text x="60" y="268">০</text><text x="200" y="268">t₁</text><text x="360" y="268">t₂</text><text x="480" y="268">t₃</text></g>
+</svg>

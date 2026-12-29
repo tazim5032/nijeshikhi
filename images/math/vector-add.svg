@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" font-family="Hind Siliguri, sans-serif">
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#118ab2"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ef476f"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
+  </defs>
+  <rect width="520" height="260" rx="14" fill="#fffdf6"/>
+  <text x="130" y="30" text-anchor="middle" font-size="14" font-weight="700">ত্রিভুজ বিধি</text>
+  <line x1="40" y1="200" x2="160" y2="200" stroke="#118ab2" stroke-width="3" marker-end="url(#ab)"/>
+  <line x1="160" y1="200" x2="220" y2="90" stroke="#ef476f" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="40" y1="200" x2="218" y2="93" stroke="#b45309" stroke-width="3" marker-end="url(#ao)"/>
+  <text x="100" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#0b4f6c">a</text>
+  <text x="200" y="160" font-size="15" font-weight="700" fill="#c2185b">b</text>
+  <text x="96" y="140" font-size="15" font-weight="700" fill="#b45309">a + b</text>
+  <text x="380" y="30" text-anchor="middle" font-size="14" font-weight="700">সামান্তরিক বিধি</text>
+  <line x1="290" y1="200" x2="410" y2="200" stroke="#118ab2" stroke-width="3" marker-end="url(#ab)"/>
+  <line x1="290" y1="200" x2="350" y2="90" stroke="#ef476f" stroke-width="3" marker-end="url(#ar)"/>
+  <line x1="410" y1="200" x2="470" y2="90" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="350" y1="90" x2="470" y2="90" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="290" y1="200" x2="468" y2="93" stroke="#b45309" stroke-width="3" marker-end="url(#ao)"/>
+  <text x="350" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#0b4f6c">a</text>
+  <text x="300" y="140" font-size="15" font-weight="700" fill="#c2185b">b</text>
+  <text x="410" y="140" font-size="15" font-weight="700" fill="#b45309">a + b</text>
+  <text x="260" y="248" text-anchor="middle" font-size="12" fill="#4b5363">দুই পদ্ধতিতেই লব্ধি একই</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="Hind Siliguri, sans-serif">
+  <rect width="560" height="330" rx="14" fill="#fffdf6"/>
+  <text x="280" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2433">হৃৎপিণ্ডের চার প্রকোষ্ঠ (সামনে থেকে দেখা)</text>
+  <!-- right side (viewer's left) blue -->
+  <rect x="120" y="60" width="150" height="90" rx="18" fill="#bfdcf5" stroke="#1565c0" stroke-width="2.5"/>
+  <rect x="120" y="160" width="150" height="130" rx="30" fill="#90c2ee" stroke="#1565c0" stroke-width="2.5"/>
+  <!-- left side (viewer's right) red -->
+  <rect x="290" y="60" width="150" height="90" rx="18" fill="#f8c7cf" stroke="#c62828" stroke-width="2.5"/>
+  <rect x="290" y="160" width="150" height="130" rx="30" fill="#f19aa8" stroke="#c62828" stroke-width="2.5"/>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <text x="195" y="100" fill="#0d47a1">ডান অলিন্দ</text><text x="195" y="225" fill="#0d47a1">ডান নিলয়</text>
+    <text x="365" y="100" fill="#b71c1c">বাম অলিন্দ</text><text x="365" y="225" fill="#b71c1c">বাম নিলয়</text>
+  </g>
+  <g font-size="11" text-anchor="middle" fill="#1d2433">
+    <text x="195" y="120">CO₂-যুক্ত রক্ত আসে</text><text x="195" y="245">ফুসফুসে পাঠায়</text>
+    <text x="365" y="120">O₂-যুক্ত রক্ত আসে</text><text x="365" y="245">সারা দেহে পাঠায়</text>
+    <text x="365" y="262">(প্রাচীর সবচেয়ে পুরু)</text>
+  </g>
+  <g stroke="#1d2433" stroke-width="2" fill="none">
+    <path d="M195 150 V160"/><path d="M365 150 V160"/>
+  </g>
+  <g font-size="11" fill="#4b5363"><text x="200" y="157">ট্রাইকাসপিড</text><text x="370" y="157">বাইকাসপিড</text></g>
+  <g font-size="12" fill="#1d2433">
+    <text x="20" y="80">ঊর্ধ্ব ও নিম্ন</text><text x="20" y="96">মহাশিরা →</text>
+    <text x="20" y="200">← ফুসফুসীয়</text><text x="20" y="216">ধমনি (ফুসফুসে)</text>
+    <text x="450" y="80">← ফুসফুসীয়</text><text x="450" y="96">শিরা</text>
+    <text x="450" y="200">মহাধমনি →</text><text x="450" y="216">(সারা দেহে)</text>
+  </g>
+  <text x="280" y="318" text-anchor="middle" font-size="12" fill="#4b5363">নীল = CO₂-যুক্ত রক্ত, লাল = O₂-যুক্ত রক্ত</text>
+</svg>
