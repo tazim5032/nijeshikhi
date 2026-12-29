@@ -19,6 +19,8 @@ $$\angle \text{কেন্দ্রস্থ} = 2 \times \angle \text{বৃত
 :::
 
 :::example একটি চাপের ওপর কেন্দ্রস্থ কোণ $110°$। ঐ চাপের ওপর বৃত্তস্থ কোণ কত?
+![চিত্র](images/math/g/circ-central.svg)
+
 $110° \div 2 = 55°$
 :::
 
@@ -47,6 +49,8 @@ $110° \div 2 = 55°$
 :::
 
 :::example একটি বৃত্তস্থ চতুর্ভুজ $ABCD$ এ $\angle A = 75°$, $\angle B = 110°$। $\angle C$ ও $\angle D$ কত?
+![চিত্র](images/math/g/circ-cyclic.svg)
+
 $\angle C = 180° - \angle A = 180° - 75° = 105°$
 
 $\angle D = 180° - \angle B = 180° - 110° = 70°$

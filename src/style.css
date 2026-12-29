@@ -510,3 +510,6 @@ body { background: var(--paper); background-image: none; color: var(--ink); font
 .prose img[src*="/c/"] { width: auto; max-width: 100%; box-shadow: none; }
 .mcq-q img[src*="/c/"], .box img[src*="/c/"] { width: auto; height: auto; max-width: 100%; display: block; margin: 6px 0 10px; }
 .box img[src*="/c/"] { display: inline-block; margin: 6px 10px 10px 0; vertical-align: top; }
+
+/* geometry figures (tools/geo.mjs): natural size, no shadow, centred */
+.prose img[src*="/math/g/"] { width: auto; max-width: min(100%, 440px); max-height: 300px; height: auto; object-fit: contain; box-shadow: none; display: block; margin: 8px auto 12px; }

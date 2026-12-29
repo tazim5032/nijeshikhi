@@ -32,6 +32,8 @@ $\triangle ABC \sim \triangle DEF$ হলে:
 | **বাহু-কোণ-বাহু (SAS)** | দুই জোড়া বাহু সমানুপাতিক এবং অন্তর্ভুক্ত কোণ সমান |
 
 :::example $\triangle ABC \sim \triangle PQR$; $AB = 6$, $BC = 8$, $PQ = 9$ হলে $QR$ কত?
+![চিত্র](images/math/g/sim-abc.svg)
+
 $\dfrac{AB}{PQ} = \dfrac{BC}{QR} \Rightarrow \dfrac{6}{9} = \dfrac{8}{QR}$
 
 $QR = \dfrac{8 \times 9}{6} = 12$
@@ -48,6 +50,8 @@ $$\frac{AD}{DB} = \frac{AE}{EC}$$
 :::
 
 :::example $\triangle ABC$ এ $DE \parallel BC$; $AD = 4$, $DB = 6$, $AE = 6$ হলে $EC$ কত?
+![চিত্র](images/math/g/sim-de.svg)
+
 $\dfrac{4}{6} = \dfrac{6}{EC} \Rightarrow EC = \dfrac{36}{4} = 9$
 :::
 
@@ -58,6 +62,8 @@ $\dfrac{4}{6} = \dfrac{6}{EC} \Rightarrow EC = \dfrac{36}{4} = 9$
 ## ৪. বাস্তব প্রয়োগ: ছায়া দিয়ে উচ্চতা
 
 :::example ১.৫ m উঁচু একটি খুঁটির ছায়া ২ m। একই সময়ে একটি গাছের ছায়া ১৬ m। গাছের উচ্চতা কত?
+![চিত্র](images/math/g/sim-shadow.svg)
+
 সূর্যের আলো একই কোণে পড়ে, তাই খুঁটি-ছায়া আর গাছ-ছায়ার ত্রিভুজ দুটি **সদৃশ** (AA)।
 
 $\dfrac{\text{গাছ}}{16} = \dfrac{1.5}{2} \Rightarrow \text{গাছ} = \dfrac{1.5 \times 16}{2} = 12$ m
